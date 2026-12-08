@@ -18,14 +18,14 @@ services.AddDbContext<BingoDbContext>(op =>
     op.UseSqlServer(connectionString));
 
 // Inner Services
-services.AddScoped<IRepository, DefaultBingoRepository>();
+services.AddTransient<IRepository, DefaultBingoRepository>();
 services.AddSingleton<System.Random>();
 services.AddSingleton<IStructureConstructor, DefaultBingoConstructor>();
-services.AddScoped<IDataModelExchange, BingoDataModelExchange>();
+services.AddSingleton<IDataModelExchange, BingoDataModelExchange>();
 services.AddSingleton<IChanceMechanism, DrawLottery>();
-services.AddScoped<IStartGamble, StartBingoGamble>();
-services.AddScoped<IWager, BingoWager>();
-services.AddScoped<IEndGamble, EndBingoGamble>();
+services.AddSingleton<IStartGamble, StartBingoGamble>();
+services.AddSingleton<IWager, BingoWager>();
+services.AddSingleton<IEndGamble, EndBingoGamble>();
 
 services.AddControllersWithViews();
 var app = builder.Build();
